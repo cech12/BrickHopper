@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:function",
+  "function": "brickhopper:config/changes_apply_to_existing_hoppers",
+  "environment": "brickhopper:dynamic",
+  "structure": "brickhopper:platform",
+  "max_ticks": 100
+}
