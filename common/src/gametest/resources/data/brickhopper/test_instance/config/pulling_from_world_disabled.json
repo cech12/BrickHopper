@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:function",
+  "function": "brickhopper:config/pulling_from_world_disabled",
+  "environment": "brickhopper:no_pull_from_world",
+  "structure": "brickhopper:platform",
+  "max_ticks": 100
+}
