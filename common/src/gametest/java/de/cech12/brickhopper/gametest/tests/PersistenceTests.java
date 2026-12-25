@@ -2,8 +2,6 @@ package de.cech12.brickhopper.gametest.tests;
 
 import de.cech12.brickhopper.Constants;
 import de.cech12.brickhopper.blockentity.BrickHopperBlockEntity;
-import de.cech12.brickhopper.gametest.KnownIssues;
-import de.cech12.brickhopper.gametest.Platforms;
 import de.cech12.brickhopper.gametest.TestUtils;
 import de.cech12.brickhopper.gametest.BrickHopperGameTests;
 import net.minecraft.core.BlockPos;
@@ -25,7 +23,6 @@ import net.minecraft.world.level.storage.loot.LootTable;
 
 import java.lang.reflect.Method;
 import java.util.List;
-import java.util.Set;
 
 /**
  * Saving and loading the hopper, its container methods, item components and loot tables.
@@ -154,8 +151,8 @@ public final class PersistenceTests {
         ItemStack tooBig = new ItemStack(Items.APPLE);
         tooBig.setCount(100);
         hopper.setItem(0, tooBig);
-        KnownIssues.run(helper, "KI-7: too big stacks are not limited", Set.of(Platforms.FABRIC, Platforms.FORGE), () ->
-                TestUtils.assertCount(helper, hopper, Items.APPLE, 64, "the hopper"));
+        TestUtils.assertCount(helper, hopper, Items.APPLE, 64, "the hopper");
+        helper.succeed();
     }
 
     /** Every slot has its own content: it is saved, removed and stored in the item components without changing other slots. */
@@ -194,18 +191,17 @@ public final class PersistenceTests {
             throw new IllegalStateException("test setup broken: cannot call setItems", e);
         }
         helper.assertTrue(ItemStack.matches(hopper.getItem(0), apples), "first slot: " + hopper.getItem(0));
-        KnownIssues.run(helper, "KI-11: setItems puts the first stack into every slot", Set.of(Platforms.NEOFORGE), () ->
-                TestUtils.assertSlots(helper, hopper, apples, sticks, ItemStack.EMPTY));
+        TestUtils.assertSlots(helper, hopper, apples, sticks, ItemStack.EMPTY);
+        helper.succeed();
     }
 
     /** The content can be cleared, which /clone, /setblock and structures do before they replace the block. */
     public static void contentCanBeCleared(GameTestHelper helper) {
         BrickHopperBlockEntity hopper = TestUtils.placeHopper(helper);
         hopper.setItem(0, new ItemStack(Items.APPLE, 10));
-        KnownIssues.run(helper, "KI-3: the content is not cleared", Set.of(Platforms.FORGE, Platforms.NEOFORGE), () -> {
-            hopper.clearContent();
-            TestUtils.assertCount(helper, hopper, Items.APPLE, 0, "the cleared hopper");
-        });
+        hopper.clearContent();
+        TestUtils.assertCount(helper, hopper, Items.APPLE, 0, "the cleared hopper");
+        helper.succeed();
     }
 
     /** The content is part of the item components of the block entity (used e.g. by pick block with data). */
@@ -223,10 +219,9 @@ public final class PersistenceTests {
         BrickHopperBlockEntity hopper = TestUtils.placeHopper(helper);
         ItemStack stack = new ItemStack(TestUtils.hopperItem());
         stack.set(DataComponents.CONTAINER, ItemContainerContents.fromItems(List.of(new ItemStack(Items.APPLE, 10))));
-        KnownIssues.run(helper, "KI-4: the content of the item is lost", Set.of(Platforms.FORGE, Platforms.NEOFORGE), () -> {
-            hopper.applyComponentsFromItemStack(stack);
-            TestUtils.assertCount(helper, hopper, Items.APPLE, 10, "the placed hopper");
-        });
+        hopper.applyComponentsFromItemStack(stack);
+        TestUtils.assertCount(helper, hopper, Items.APPLE, 10, "the placed hopper");
+        helper.succeed();
     }
 
 }
