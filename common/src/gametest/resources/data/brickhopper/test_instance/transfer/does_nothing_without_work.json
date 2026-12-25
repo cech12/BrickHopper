@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:function",
+  "function": "brickhopper:transfer/does_nothing_without_work",
+  "environment": "brickhopper:default",
+  "structure": "brickhopper:platform",
+  "max_ticks": 100
+}

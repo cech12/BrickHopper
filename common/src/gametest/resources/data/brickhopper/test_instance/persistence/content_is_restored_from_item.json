@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:function",
+  "function": "brickhopper:persistence/content_is_restored_from_item",
+  "environment": "brickhopper:default",
+  "structure": "brickhopper:platform",
+  "max_ticks": 100
+}
