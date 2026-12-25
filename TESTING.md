@@ -192,6 +192,7 @@ are affected by a known issue (see below).
 | Feature | Test(s) |
 |---|---|
 | Opens on right-click with the content of the hopper and counts the statistic, does not crash without block entity | `menu/opens_on_right_click`, `menu/does_not_open_without_block_entity` |
+| Spectators can look inside | `menu/spectator_can_look_inside` (KI-12) |
 | Spectators cannot open a hopper with an unopened loot table | `menu/locked_hopper_does_not_open` |
 | Closes when the player is too far away or the hopper is gone | `menu/closes_when_too_far_away` |
 | The menu that the client creates with the registered menu type has the same slots | `menu/client_menu_has_the_same_slots` |
@@ -256,6 +257,7 @@ These bugs were found by the tests and are not fixed yet. Their tests are marked
 | KI-9 | all | A hopper placed next to an active redstone signal keeps working until its block state changes or the chunk is reloaded | `updateHopper` uses the cached block state of the block entity, which is outdated after placing; vanilla uses the state of the level |
 | KI-10 | NeoForge | A running cooldown longer than the configured one is shortened when the empty hopper gets an item | `onTransfer` does not check `mayNotTransfer()` |
 | KI-11 | NeoForge | `setItems` puts the first stack into all three slots (duplicates it and deletes the others). Vanilla never calls it for hoppers, so only other mods can trigger it | `setItems` uses `itemsIn.getFirst()` instead of `itemsIn.get(i)` |
+| KI-12 | Fabric | The right-click of a spectator on the hopper throws an exception and does not open it | Vanilla opens the block entity itself for spectators, but the extended menu type of the mod needs an `ExtendedMenuProvider` |
 
 ## Code coverage
 

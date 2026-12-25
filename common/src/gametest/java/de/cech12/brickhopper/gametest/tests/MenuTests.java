@@ -46,6 +46,7 @@ public final class MenuTests {
 
     public static void register(BrickHopperGameTests.TestCollector tests) {
         tests.add("menu/opens_on_right_click", MenuTests::opensOnRightClick);
+        tests.add("menu/spectator_can_look_inside", MenuTests::spectatorCanLookInside);
         tests.add("menu/does_not_open_without_block_entity", MenuTests::doesNotOpenWithoutBlockEntity);
         tests.add("menu/locked_hopper_does_not_open", MenuTests::lockedHopperDoesNotOpen);
         tests.add("menu/closes_when_too_far_away", MenuTests::closesWhenTooFarAway);
@@ -114,6 +115,23 @@ public final class MenuTests {
                 new BlockHitResult(Vec3.atCenterOf(absolute), Direction.NORTH, absolute, false));
         helper.assertTrue(result.consumesAction(), "the right-click was not consumed: " + result);
         helper.assertTrue(player.containerMenu == player.inventoryMenu, "a menu was opened");
+        helper.succeed();
+    }
+
+    /** Spectators can look into a hopper (without loot table) like into every vanilla container. */
+    public static void spectatorCanLookInside(GameTestHelper helper) {
+        BrickHopperBlockEntity hopper = TestUtils.placeHopper(helper);
+        hopper.setItem(0, new ItemStack(Items.APPLE, 3));
+        ServerPlayer spectator = TestUtils.player(helper, GameType.SPECTATOR, ItemStack.EMPTY);
+        spectator.setGameMode(GameType.SPECTATOR); // useItemOn reads the stored game mode
+        KnownIssues.check(helper, "KI-12: the right-click of a spectator throws an exception", Set.of(Platforms.FABRIC), () ->
+                TestUtils.noException(helper, "right-click of a spectator", () -> rightClick(helper, spectator, HOPPER)));
+        if (Platforms.isFabric()) { // remove together with KI-12
+            helper.succeed();
+            return;
+        }
+        helper.assertTrue(spectator.containerMenu instanceof BrickHopperContainer, "the hopper menu was not opened");
+        helper.assertValueEqual(spectator.containerMenu.getSlot(0).getItem().getCount(), 3, "apples in the menu");
         helper.succeed();
     }
 
