@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:function",
+  "function": "brickhopper:config/cooldown_above_maximum_is_limited",
+  "environment": "brickhopper:cooldown_above_maximum",
+  "structure": "brickhopper:platform",
+  "max_ticks": 100
+}
