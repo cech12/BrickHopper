@@ -209,7 +209,7 @@ are affected by a known issue (see below).
 | Container methods for other mods (set, remove, too big stacks) | `persistence/container_methods` |
 | Every slot is saved, removed and stored in the item components on its own | `persistence/slots_are_independent` |
 | Replacing all items at once keeps every stack in its slot (only used by other mods) | `persistence/all_items_can_be_replaced` |
-| The content can be cleared (used by `/clone ... move`, `/setblock`, structures) | `persistence/content_can_be_cleared` |
+| The content can be cleared by other mods | `persistence/content_can_be_cleared` |
 | The content is stored in the item components and restored when such an item is placed | `persistence/content_is_stored_in_item`, `persistence/content_is_restored_from_item` |
 
 ### Config options
