@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:function",
+  "function": "brickhopper:pickup/picks_up_only_what_fits",
+  "environment": "brickhopper:default",
+  "structure": "brickhopper:platform",
+  "max_ticks": 100
+}

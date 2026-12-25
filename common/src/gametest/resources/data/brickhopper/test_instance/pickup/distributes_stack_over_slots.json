@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:function",
+  "function": "brickhopper:pickup/distributes_stack_over_slots",
+  "environment": "brickhopper:default",
+  "structure": "brickhopper:platform",
+  "max_ticks": 100
+}
