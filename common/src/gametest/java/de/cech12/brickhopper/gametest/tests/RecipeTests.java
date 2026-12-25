@@ -4,8 +4,8 @@ import de.cech12.brickhopper.Constants;
 import de.cech12.brickhopper.gametest.TestUtils;
 import de.cech12.brickhopper.gametest.BrickHopperGameTests;
 import net.minecraft.advancements.AdvancementHolder;
-import net.minecraft.advancements.triggers.InventoryChangeTrigger;
-import net.minecraft.advancements.triggers.RecipeUnlockedTrigger;
+import net.minecraft.advancements.criterion.InventoryChangeTrigger;
+import net.minecraft.advancements.criterion.RecipeUnlockedTrigger;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceKey;
@@ -45,7 +45,7 @@ public final class RecipeTests {
 
     private static ItemStack craft(GameTestHelper helper, CraftingInput input) {
         return helper.getLevel().recipeAccess().getRecipeFor(RecipeType.CRAFTING, input, helper.getLevel())
-                .map(recipe -> recipe.value().assemble(input)).orElse(ItemStack.EMPTY);
+                .map(recipe -> recipe.value().assemble(input, helper.getLevel().registryAccess())).orElse(ItemStack.EMPTY);
     }
 
     /** Regression 1.20.4-2.2.0.1, 1.21.1-3.2.0.0: bricks and every wooden chest work on every loader. */

@@ -2,8 +2,6 @@ package de.cech12.brickhopper.gametest.tests;
 
 import de.cech12.brickhopper.blockentity.BrickHopperBlockEntity;
 import de.cech12.brickhopper.gametest.GameTestPlatform;
-import de.cech12.brickhopper.gametest.KnownIssues;
-import de.cech12.brickhopper.gametest.Platforms;
 import de.cech12.brickhopper.gametest.TestContainers;
 import de.cech12.brickhopper.gametest.TestUtils;
 import de.cech12.brickhopper.gametest.BrickHopperGameTests;
@@ -29,7 +27,6 @@ import net.minecraft.world.phys.Vec3;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Set;
 
 /**
  * Moving items between the hopper and other containers (blocks and entities) and the cooldown between two operations.
@@ -509,8 +506,8 @@ public final class TransferTests {
         helper.getLevel().addFreshEntity(source);
         helper.getLevel().addFreshEntity(destination);
         try {
-            KnownIssues.run(helper, "KI-6: container entities of other mods crash the game", Set.of(Platforms.FABRIC), () ->
-                    TestUtils.noException(helper, "hopper next to a container entity", () -> pushAndPull(helper, source, destination, sourceSlot)));
+            TestUtils.noException(helper, "hopper next to a container entity", () -> pushAndPull(helper, source, destination, sourceSlot));
+            helper.succeed();
         } finally {
             // the hopper must not tick next to these entities: the crash would stop the whole test server
             helper.setBlock(HOPPER, Blocks.AIR);
@@ -567,8 +564,8 @@ public final class TransferTests {
         helper.assertBlockProperty(HOPPER, HopperBlock.ENABLED, false);
         hopper.setItem(0, new ItemStack(Items.APPLE));
         TestUtils.operate(hopper);
-        KnownIssues.run(helper, "KI-9: hoppers placed next to a redstone signal are not stopped", Platforms.ALL, () ->
-                helper.assertTrue(destination.isEmpty(), "a hopper placed next to a redstone signal pushes items"));
+        helper.assertTrue(destination.isEmpty(), "a hopper placed next to a redstone signal pushes items");
+        helper.succeed();
     }
 
     /** A block entity that is not part of a level (yet) neither crashes nor picks up items. */
@@ -649,10 +646,9 @@ public final class TransferTests {
         GameTestPlatform.INSTANCE.insertItems(helper.getLevel(), helper.absolutePos(BELOW), Direction.NORTH, new ItemStack(Items.APPLE), false);
         TestUtils.assertCount(helper, lower, Items.APPLE, 1, "the lower hopper");
         int afterItemApi = TestUtils.cooldown(lower);
-        KnownIssues.run(helper, "KI-10: a longer cooldown is shortened when an empty hopper gets an item", Set.of(Platforms.NEOFORGE), () -> {
-            helper.assertValueEqual(afterHopper, longCooldown, "cooldown after an item of another hopper");
-            helper.assertValueEqual(afterItemApi, longCooldown, "cooldown after an item of the item API");
-        });
+        helper.assertValueEqual(afterHopper, longCooldown, "cooldown after an item of another hopper");
+        helper.assertValueEqual(afterItemApi, longCooldown, "cooldown after an item of the item API");
+        helper.succeed();
     }
 
     /** Placed hoppers tick on their own and move one item every {@link TestUtils#DEFAULT_COOLDOWN} ticks. */

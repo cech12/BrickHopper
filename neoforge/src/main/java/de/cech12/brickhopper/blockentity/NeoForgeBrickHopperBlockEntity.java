@@ -79,7 +79,7 @@ public class NeoForgeBrickHopperBlockEntity extends BrickHopperBlockEntity {
     protected void setItems(@NotNull NonNullList<ItemStack> itemsIn) {
         if (itemsIn.size() == 3) {
             for (int i = 0; i < 3; i++) {
-                this.inventory.set(i, ItemResource.of(itemsIn.getFirst()), itemsIn.getFirst().getCount());
+                this.inventory.set(i, ItemResource.of(itemsIn.get(i)), itemsIn.get(i).getCount());
             }
         }
         //this.setChanged(); //don't set it as changed to be compatible with Canary
@@ -267,7 +267,7 @@ public class NeoForgeBrickHopperBlockEntity extends BrickHopperBlockEntity {
 
     @Override
     public void onTransfer(int slot, int amountChange, @NotNull TransactionContext transaction) {
-        if (amountChange > 0 && wasEmpty(slot, amountChange)) {
+        if (amountChange > 0 && mayNotTransfer() && wasEmpty(slot, amountChange)) {
             cooldownTimeJournal.updateSnapshots(transaction);
             transferCooldown = (Services.CONFIG.getCooldown());
         }
