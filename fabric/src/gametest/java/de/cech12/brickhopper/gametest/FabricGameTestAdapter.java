@@ -4,6 +4,7 @@ import de.cech12.brickhopper.Constants;
 import de.cech12.brickhopper.FabricBrickHopperMod;
 import de.cech12.brickhopper.inventory.BrickHopperContainer;
 import net.fabricmc.fabric.api.menu.v1.ExtendedMenuType;
+import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.MenuType;
 import de.cech12.brickhopper.platform.FabricConfigHelper;
@@ -20,9 +21,14 @@ import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.BlockState;
 
 import java.util.Objects;
 import java.util.Optional;
+import java.util.function.BiFunction;
 
 /**
  * Thin Fabric adapter for the common game tests. Only part of the gametest source set (separate test mod).
@@ -99,6 +105,11 @@ public final class FabricGameTestAdapter implements ModInitializer, IGameTestPla
         MenuType<BrickHopperContainer> type = Constants.BRICK_HOPPER_MENU_TYPE.get();
         // the menu type of Fabric needs the opening data that the server sends
         return ((ExtendedMenuType<BrickHopperContainer, FabricBrickHopperMod.HopperData>) type).create(containerId, inventory, new FabricBrickHopperMod.HopperData(false));
+    }
+
+    @Override
+    public <T extends BlockEntity> BlockEntityType<T> createBlockEntityType(BiFunction<BlockPos, BlockState, T> factory, Block block) {
+        return FabricBlockEntityTypeBuilder.create(factory::apply, block).build();
     }
 
 }
