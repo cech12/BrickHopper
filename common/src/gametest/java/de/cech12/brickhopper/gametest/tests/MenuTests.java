@@ -2,8 +2,6 @@ package de.cech12.brickhopper.gametest.tests;
 
 import de.cech12.brickhopper.blockentity.BrickHopperBlockEntity;
 import de.cech12.brickhopper.gametest.GameTestPlatform;
-import de.cech12.brickhopper.gametest.KnownIssues;
-import de.cech12.brickhopper.gametest.Platforms;
 import de.cech12.brickhopper.gametest.TestUtils;
 import de.cech12.brickhopper.gametest.BrickHopperGameTests;
 import de.cech12.brickhopper.inventory.BrickHopperContainer;
@@ -28,8 +26,6 @@ import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
-
-import java.util.Set;
 
 /**
  * Opening the hopper and moving items in its menu.
@@ -124,12 +120,7 @@ public final class MenuTests {
         hopper.setItem(0, new ItemStack(Items.APPLE, 3));
         ServerPlayer spectator = TestUtils.player(helper, GameType.SPECTATOR, ItemStack.EMPTY);
         spectator.setGameMode(GameType.SPECTATOR); // useItemOn reads the stored game mode
-        KnownIssues.check(helper, "KI-12: the right-click of a spectator throws an exception", Set.of(Platforms.FABRIC), () ->
-                TestUtils.noException(helper, "right-click of a spectator", () -> rightClick(helper, spectator, HOPPER)));
-        if (Platforms.isFabric()) { // remove together with KI-12
-            helper.succeed();
-            return;
-        }
+        TestUtils.noException(helper, "right-click of a spectator", () -> rightClick(helper, spectator, HOPPER));
         helper.assertTrue(spectator.containerMenu instanceof BrickHopperContainer, "the hopper menu was not opened");
         helper.assertValueEqual(spectator.containerMenu.getSlot(0).getItem().getCount(), 3, "apples in the menu");
         helper.succeed();
@@ -281,8 +272,8 @@ public final class MenuTests {
         player.getInventory().setItem(0, new ItemStack(Items.APPLE, 54));
         shiftClick(player, 0);
         TestUtils.assertCount(helper, player.getInventory(), Items.APPLE, 64, "the player inventory");
-        KnownIssues.run(helper, "KI-8: shift-click out of the hopper duplicates items if only a part fits", Set.of(Platforms.NEOFORGE), () ->
-                TestUtils.assertCount(helper, hopper, Items.APPLE, 30, "the hopper"));
+        TestUtils.assertCount(helper, hopper, Items.APPLE, 30, "the hopper");
+        helper.succeed();
     }
 
     /** With a full player inventory the content stays in the hopper. */
