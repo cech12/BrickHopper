@@ -1,5 +1,7 @@
 package de.cech12.brickhopper.blockentity;
 
+import de.cech12.brickhopper.FabricBrickHopperMod;
+import net.fabricmc.fabric.api.screenhandler.v1.ExtendedScreenHandlerFactory;
 import net.fabricmc.fabric.api.transfer.v1.item.InventoryStorage;
 import net.fabricmc.fabric.api.transfer.v1.item.ItemStorage;
 import net.fabricmc.fabric.api.transfer.v1.item.ItemVariant;
@@ -10,11 +12,11 @@ import net.fabricmc.fabric.api.transfer.v1.transaction.Transaction;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.NonNullList;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Container;
 import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.WorldlyContainerHolder;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.vehicle.ContainerEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -29,7 +31,7 @@ import org.jetbrains.annotations.NotNull;
 import java.util.List;
 import java.util.Optional;
 
-public class FabricBrickHopperBlockEntity extends BrickHopperBlockEntity {
+public class FabricBrickHopperBlockEntity extends BrickHopperBlockEntity implements ExtendedScreenHandlerFactory<FabricBrickHopperMod.HopperData> {
 
     private final InventoryStorage inventory = InventoryStorage.of(this, null);
     private NonNullList<ItemStack> items;
@@ -54,6 +56,15 @@ public class FabricBrickHopperBlockEntity extends BrickHopperBlockEntity {
         if (!this.trySaveLootTable(valueOutput)) {
             ContainerHelper.saveAllItems(valueOutput, this.items);
         }
+    }
+
+    /**
+     * The menu type is an extended one, so every way to open the menu (vanilla opens it itself for spectators) needs this.
+     */
+    @Override
+    @NotNull
+    public FabricBrickHopperMod.HopperData getScreenOpeningData(@NotNull ServerPlayer player) {
+        return new FabricBrickHopperMod.HopperData(false);
     }
 
     /**
@@ -106,9 +117,7 @@ public class FabricBrickHopperBlockEntity extends BrickHopperBlockEntity {
     public void setItem(int index, @NotNull ItemStack itemStack) {
         this.unpackLootTable(null);
         this.getItems().set(index, itemStack);
-        if (itemStack.getCount() > this.getMaxStackSize()) {
-            itemStack.setCount(this.getMaxStackSize());
-        }
+        itemStack.limitSize(this.getMaxStackSize(itemStack));
         this.setChanged();
     }
 
@@ -170,7 +179,7 @@ public class FabricBrickHopperBlockEntity extends BrickHopperBlockEntity {
                 entity -> entity instanceof Container);
         if (!list.isEmpty()) {
             Entity entity = list.get(level.random.nextInt(list.size()));
-            return Optional.of(ImmutablePair.of(InventoryStorage.of((ContainerEntity) entity, side), entity));
+            return Optional.of(ImmutablePair.of(InventoryStorage.of((Container) entity, side), entity));
         }
         return Optional.empty();
     }

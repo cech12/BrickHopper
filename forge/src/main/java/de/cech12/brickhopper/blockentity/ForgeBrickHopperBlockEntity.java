@@ -116,6 +116,7 @@ public class ForgeBrickHopperBlockEntity extends BrickHopperBlockEntity {
     @Override
     public void setItem(int index, @NotNull ItemStack stack) {
         this.unpackLootTable(null);
+        stack.limitSize(this.getMaxStackSize(stack));
         this.inventory.setStackInSlot(index, stack);
         this.setChanged();
     }
