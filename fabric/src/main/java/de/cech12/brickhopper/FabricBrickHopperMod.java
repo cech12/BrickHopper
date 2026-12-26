@@ -19,14 +19,14 @@ import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 
 public class FabricBrickHopperMod implements ModInitializer {
 
-    private static final Block BRICK_HOPPER_BLOCK = Registry.register(BuiltInRegistries.BLOCK, Constants.id(Constants.BLOCK_ITEM_NAME), new BrickHopperBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.5F).sound(SoundType.WOOD).noOcclusion().setId(ResourceKey.create(BuiltInRegistries.BLOCK.key(), Constants.id(Constants.BLOCK_ITEM_NAME)))));
+    private static final Block BRICK_HOPPER_BLOCK = Registry.register(BuiltInRegistries.BLOCK, Constants.id(Constants.BLOCK_ITEM_NAME), new BrickHopperBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.5F).sound(BlockSoundSets.WOOD).noOcclusion().setId(ResourceKey.create(BuiltInRegistries.BLOCK.key(), Constants.id(Constants.BLOCK_ITEM_NAME)))));
     private static final Item BRICK_HOPPER_ITEM = Registry.register(BuiltInRegistries.ITEM, Constants.id(Constants.BLOCK_ITEM_NAME), new BrickHopperItem(BRICK_HOPPER_BLOCK, new Item.Properties().setId(ResourceKey.create(BuiltInRegistries.ITEM.key(), Constants.id(Constants.BLOCK_ITEM_NAME)))));
     private static final BlockEntityType<? extends BrickHopperBlockEntity> BRICK_HOPPER_BLOCK_ENTITY_TYPE = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Constants.id(Constants.BLOCK_ITEM_NAME), FabricBlockEntityTypeBuilder.create(FabricBrickHopperBlockEntity::new, BRICK_HOPPER_BLOCK).build());
     private static final MenuType<BrickHopperContainer> BRICK_HOPPER_MENU_TYPE = Registry.register(BuiltInRegistries.MENU, Constants.id("brickhopper"), new ExtendedMenuType<>((pWindowID, pInventory, pData) -> new BrickHopperContainer(pWindowID, pInventory), HopperData.CODEC));
