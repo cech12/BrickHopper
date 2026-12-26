@@ -1,0 +1,6 @@
+{
+  "type": "brickhopper:config",
+  "cooldown": 12,
+  "pull_items_from_world": false,
+  "pull_items_from_inventories": true
+}
