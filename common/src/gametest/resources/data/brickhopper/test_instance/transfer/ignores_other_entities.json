@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:function",
+  "function": "brickhopper:transfer/ignores_other_entities",
+  "environment": "brickhopper:default",
+  "structure": "brickhopper:platform",
+  "max_ticks": 100
+}
