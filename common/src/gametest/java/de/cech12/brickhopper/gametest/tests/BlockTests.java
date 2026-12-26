@@ -2,8 +2,6 @@ package de.cech12.brickhopper.gametest.tests;
 
 import de.cech12.brickhopper.Constants;
 import de.cech12.brickhopper.blockentity.BrickHopperBlockEntity;
-import de.cech12.brickhopper.gametest.KnownIssues;
-import de.cech12.brickhopper.gametest.Platforms;
 import de.cech12.brickhopper.gametest.TestUtils;
 import de.cech12.brickhopper.gametest.BrickHopperGameTests;
 import net.minecraft.core.BlockPos;
@@ -158,8 +156,8 @@ public final class BlockTests {
         helper.assertValueEqual(hopper.getDisplayName(), name, "name of the placed hopper");
         List<ItemStack> drops = Block.getDrops(helper.getBlockState(pos), helper.getLevel(), helper.absolutePos(pos), hopper);
         helper.assertTrue(drops.size() == 1 && drops.getFirst().is(TestUtils.hopperItem()), "drops: " + drops);
-        KnownIssues.run(helper, "KI-1: broken hoppers lose their custom name", Platforms.ALL, () ->
-                helper.assertTrue(name.equals(drops.getFirst().get(DataComponents.CUSTOM_NAME)), "the dropped hopper is named " + drops.getFirst().getHoverName().getString()));
+        helper.assertTrue(name.equals(drops.getFirst().get(DataComponents.CUSTOM_NAME)), "the dropped hopper is named " + drops.getFirst().getHoverName().getString());
+        helper.succeed();
     }
 
     /**
@@ -169,8 +167,8 @@ public final class BlockTests {
     public static void dropCanBeDestroyedByExplosions(GameTestHelper helper) {
         BrickHopperBlockEntity hopper = TestUtils.placeHopper(helper);
         helper.assertValueEqual(explosionDrops(helper, Blocks.HOPPER.defaultBlockState(), null), 0, "test setup broken: drops of an exploded vanilla hopper");
-        KnownIssues.run(helper, "KI-2: hoppers always survive explosions as item", Platforms.ALL, () ->
-                helper.assertValueEqual(explosionDrops(helper, TestUtils.hopperState(Direction.DOWN), hopper), 0, "drops of an exploded hopper"));
+        helper.assertValueEqual(explosionDrops(helper, TestUtils.hopperState(Direction.DOWN), hopper), 0, "drops of an exploded hopper");
+        helper.succeed();
     }
 
     private static int explosionDrops(GameTestHelper helper, BlockState state, BrickHopperBlockEntity blockEntity) {
