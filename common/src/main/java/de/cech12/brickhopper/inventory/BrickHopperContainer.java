@@ -20,7 +20,7 @@ public class BrickHopperContainer extends AbstractContainerMenu {
         inventory.startOpen(playerInventory.player);
         //hopper slots
         for(int j = 0; j < 3; ++j) {
-            this.addSlot(new Slot(inventory, j, 62 + j * 18, 20));
+            this.addSlot(new Slot(inventory, j, 62 + j * 18, 20, Slot.Section.CONTAINER));
         }
         //inventory
         this.addStandardInventorySlots(playerInventory, 8, 51);
